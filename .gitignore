@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+backend/.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Database
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+
+# Uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Backups
+backups/
+
+# System
+.DS_Store
+*.log
+.gitignore.backup-*
+
+# Local source backups
+frontend/src/*backup*
+frontend/src/*before-*
+frontend/src/portals/*backup*
+frontend/src/portals/*before-*
