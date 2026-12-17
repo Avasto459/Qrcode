@@ -16,9 +16,10 @@ from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, cr
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
 
 BASE = Path(__file__).parent
-UPLOADS = BASE / "uploads"; UPLOADS.mkdir(exist_ok=True)
+DATA = Path(os.environ.get("DATA_DIR", str(BASE))); DATA.mkdir(parents=True, exist_ok=True)
+UPLOADS = DATA / "uploads"; UPLOADS.mkdir(exist_ok=True)
 SECRET = os.environ.get("DASTARKHON_SECRET", "change-me-in-production-please-32+chars")
-engine = create_engine(f"sqlite:///{BASE / 'dastarkhon.db'}", connect_args={"check_same_thread": False})
+engine = create_engine(f"sqlite:///{DATA / 'dastarkhon.db'}", connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 now = lambda: dt.datetime.utcnow()
 
