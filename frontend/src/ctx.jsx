@@ -51,7 +51,11 @@ function realFoodPhoto(dish) {
 /** Show an uploaded or curated real food photograph instead of synthetic plate art. */
 export function Art({ dish, cls = '' }) {
   const [k, a, b, c] = dish.art || ['plate', '#E9A93B', '#C2410C', '#FDE68A']
-  const photo = dish.image || realFoodPhoto(dish)
+  const imagePath = dish.image || ''
+  const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+  const photo = imagePath.startsWith('/uploads/')
+    ? apiBase + imagePath
+    : imagePath || realFoodPhoto(dish)
   if (photo) return <div className={'art photo-art ' + cls} style={{ '--c': a }}>
     <img src={photo} alt={dish.n?.[0] || dish.name_tg || 'Таоми ресторан'} loading="lazy"
       onError={e => { const img = e.currentTarget; if (!img.dataset.fallback) { img.dataset.fallback = '1'; img.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85' } else { img.style.opacity = '.0' } }} />
